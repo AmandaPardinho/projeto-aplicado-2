@@ -225,6 +225,13 @@ cd frontend && python -m http.server 5500
 
 > If you change the backend port, update `API_BASE` in `frontend/js/api.js`.
 
+> ⚠️ **Open it via `localhost` (or `127.0.0.1`), never `0.0.0.0`.** The server prints
+> `Serving HTTP on 0.0.0.0 port 5500` — that `0.0.0.0` just means "listening on all
+> interfaces", it's not an address to type in the browser. Opening
+> `http://0.0.0.0:5500` triggers a **"Failed to fetch"**: the backend's CORS only allows
+> origins matching `localhost`/`127.0.0.1` (see `allow_origin_regex` in `app/main.py`),
+> and `0.0.0.0` doesn't match. Always use `http://localhost:5500`.
+
 ### Database schema management
 
 The full database DDL (tables, triggers, functions) is versioned in `database/migrations/` and generated automatically by the `dump_schema.sh` script.
@@ -535,6 +542,13 @@ cd frontend && python -m http.server 5500
 ```
 
 > Se mudar a porta do backend, ajuste `API_BASE` em `frontend/js/api.js`.
+
+> ⚠️ **Abra por `localhost` (ou `127.0.0.1`), nunca `0.0.0.0`.** O servidor imprime
+> `Serving HTTP on 0.0.0.0 port 5500` — esse `0.0.0.0` só significa "escutando em todas
+> as interfaces", não é um endereço pra digitar no navegador. Abrir `http://0.0.0.0:5500`
+> dispara um **"Failed to fetch"**: o CORS do backend só libera origens que casam com
+> `localhost`/`127.0.0.1` (ver `allow_origin_regex` em `app/main.py`), e `0.0.0.0` não casa.
+> Use sempre `http://localhost:5500`.
 
 ### Gerenciamento do schema do banco
 

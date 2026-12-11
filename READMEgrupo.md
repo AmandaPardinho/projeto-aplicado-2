@@ -197,6 +197,18 @@ Edge...). Digite esse endereço na barra do navegador, não dentro do VS Code.
 > comando acima** e acesse por `http://localhost:5500`. Esse foi, literalmente, o
 > erro que travou a equipe — agora você já sabe desviar dele. 😉
 
+> 🏷️ **Use `localhost` (ou `127.0.0.1`), NUNCA `0.0.0.0` na barra do navegador.**
+> Quando você sobe o frontend, o terminal escreve algo como
+> `Serving HTTP on 0.0.0.0 port 5500`. É tentador copiar esse `0.0.0.0:5500` pro
+> navegador — **não copie!** Esse `0.0.0.0` é só o jeito do servidor dizer "estou
+> escutando em todos os endereços da máquina"; não é um endereço pra você digitar.
+> Se você abrir por `http://0.0.0.0:5500`, vai tomar de novo o **"Failed to fetch"**.
+> Por quê? O backend tem uma "lista da portaria" (chamada **CORS**) que libera só
+> quem chega por `localhost` ou `127.0.0.1` — e `0.0.0.0` não está na lista, então
+> a resposta é barrada. **O certo é sempre `http://localhost:5500` (ou
+> `http://127.0.0.1:5500`).** Mesmo servidor, mesma página — só muda o nome da porta
+> de entrada que a portaria reconhece. 🔑
+
 ---
 
 ## 📚 Para quem quiser ir mais fundo (opcional)
